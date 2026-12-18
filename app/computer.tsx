@@ -137,12 +137,26 @@ export default function Computer({ opening, onEnter, onDone }: Props) {
     const cursor = stage.querySelector<HTMLElement>(".pixelPointer")!;
     const button = stage.querySelector<HTMLButtonElement>(".computer")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const context = el.getContext("webgl2", { alpha: true, antialias: true });
+    const context =
+      el.getContext("webgl2", { alpha: true, antialias: true }) ??
+      el.getContext("webgl", { alpha: true, antialias: true });
     if (!context) {
-      stage.classList.add("noGL");
+      stage.classList.add("noGL", "ready");
+      stage.style.setProperty("--arrive", "1");
+      stage.style.setProperty("--power", "1");
+      stage.style.setProperty("--on", "1");
       return;
     }
-    const renderer = new T.WebGLRenderer({ canvas: el, context, alpha: true });
+    let renderer: T.WebGLRenderer;
+    try {
+      renderer = new T.WebGLRenderer({ canvas: el, context, alpha: true });
+    } catch {
+      stage.classList.add("noGL", "ready");
+      stage.style.setProperty("--arrive", "1");
+      stage.style.setProperty("--power", "1");
+      stage.style.setProperty("--on", "1");
+      return;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(32, 1, 0.1, 120);

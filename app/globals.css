@@ -329,6 +329,20 @@ body:has(.entry:not([data-phase="open"])) {
   opacity: 0;
   pointer-events: none;
 }
+.entry:not([data-phase="open"]).noGL .glass,
+.entry:not([data-phase="open"]).noGL .crt {
+  width: calc(var(--size) * 0.72);
+  height: calc(var(--size) * 0.56);
+  margin: auto;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 12px #d7630a,
+    0 0 0 26px #ffc416,
+    0 24px 44px -12px rgb(13 27 42 / 0.35);
+}
+.entry:not([data-phase="open"]).noGL .glass {
+  transform: none !important;
+}
 .entry:not([data-phase="open"]) .glass {
   transform-origin: 0 0;
   overflow: hidden;
@@ -423,6 +437,20 @@ body:has(.entry:not([data-phase="open"])) {
   transform: none !important;
   width: 100% !important;
   height: auto !important;
+}
+.entry:not([data-phase="open"]).noGL .glass,
+.entry:not([data-phase="open"]).noGL .crt {
+  width: calc(var(--size) * 0.72);
+  height: calc(var(--size) * 0.56);
+  margin: auto;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 12px #d7630a,
+    0 0 0 26px #ffc416,
+    0 24px 44px -12px rgb(13 27 42 / 0.35);
+}
+.entry:not([data-phase="open"]).noGL .glass {
+  transform: none !important;
 }
 .entry:not([data-phase="open"]) .glass {
   background: var(--bg);
