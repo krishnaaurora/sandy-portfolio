@@ -1,0 +1,650 @@
+.journey {
+  --surface: #e8eef3;
+  --card: #ffffff;
+  --flame: #c94a29;
+  --emerald: #2d5a4c;
+  --rule: rgb(13 27 42 / 0.1);
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(160deg, #e3eaf1 0%, #eef2f5 50%, #f1e8df 100%);
+  color: #0d1b2a;
+  padding: clamp(84px, 10vw, 150px) 7vw;
+  border-top: 1px solid var(--rule);
+}
+.journey::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgb(201 74 41 / 0.11), transparent 52%),
+    radial-gradient(ellipse at 85% 88%, rgb(45 90 76 / 0.1), transparent 50%),
+    radial-gradient(rgb(13 27 42 / 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 50%, #000 40%, transparent 100%);
+  animation: journeyBgDrift 24s ease-in-out infinite alternate;
+}
+@keyframes journeyBgDrift {
+  from {
+    transform: translate3d(0, -1%, 0);
+  }
+  to {
+    transform: translate3d(-1.5%, 1.2%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey::before {
+    animation: none;
+  }
+}
+#milestones {
+  --surface: #dde5ee;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: clamp(60px, 6vw, 100px) 5vw clamp(84px, 9vw, 148px);
+  overflow: clip;
+  background: linear-gradient(180deg, #dde5ee 0%, #eaf0f4 52%, #f2ebe3 100%);
+  border-top: 1px solid rgb(13 27 42 / 0.09);
+}
+#milestones::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 58% 42% at 50% 12%, rgb(201 74 41 / 0.1), transparent 72%),
+    radial-gradient(rgb(13 27 42 / 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 70% at 50% 48%,
+    #000 32%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 70% at 50% 48%,
+    #000 32%,
+    transparent 96%
+  );
+  animation: none;
+}
+#milestones .galleryTitle,
+#milestones .ticketGallery {
+  position: relative;
+  z-index: 1;
+}
+.journeyInner {
+  display: grid;
+  max-width: 1220px;
+  margin: auto;
+  grid-template-columns: 42% 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.journeyAside {
+  position: sticky;
+  top: clamp(40px, 14svh, 160px);
+}
+.journeyMeta,
+.jobTools {
+  font: 500 clamp(12px, 1vw, 15px)/1.5 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #585852;
+}
+.journey h2 {
+  font:
+    400 clamp(46px, 6.4vw, 94px)/1 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+  margin: 14px 0 0;
+}
+.journey h2 i {
+  color: var(--flame);
+}
+.journeyLine,
+.journeyLine ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--rule);
+}
+.trail:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: var(--distance, 0px);
+  background: var(--flame);
+}
+.trailCursor {
+  position: absolute;
+  top: var(--distance, 0px);
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--progress, 0) * 360deg));
+  width: 36px;
+  color: var(--flame);
+  background: var(--surface);
+  border-radius: 50%;
+  z-index: 2;
+}
+.journeyLine li {
+  position: relative;
+  padding-left: clamp(34px, 4vw, 64px);
+}
+.journeyLine li:before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #908f85;
+  background: var(--surface);
+  box-shadow: 0 0 0 5px var(--surface);
+}
+.journeyLine li[data-reached="true"]:before {
+  background: var(--flame);
+  border-color: var(--flame);
+}
+.journeyLine article {
+  transform: translateY(calc(var(--offset, 0) * 28px));
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(24px, 3vw, 36px);
+  box-shadow:
+    0 2px 6px rgb(23 20 18 / 0.04),
+    0 16px 34px -20px rgb(23 20 18 / 0.22);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.journeyLine li[data-current="true"] article {
+  border-color: rgb(201 74 41 / 0.36);
+  box-shadow:
+    0 4px 10px rgb(13 27 42 / 0.05),
+    0 20px 40px -20px rgb(201 74 41 / 0.16);
+}
+.journeyLine li + li {
+  margin-top: 32px;
+}
+.journeyCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.journeyBadge {
+  font: 500 11.5px/1.3 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e6ebf0;
+  color: #52606d;
+  border: 1px solid rgb(13 27 42 / 0.08);
+}
+.journeyLine h3 {
+  font:
+    600 clamp(24px, 2.5vw, 40px)/1.1 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.045em;
+  color: #0d1b2a;
+  margin: 14px 0 6px;
+}
+.journeyLine h4 {
+  font-size: clamp(16px, 1.3vw, 20px);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.journeyLine p {
+  margin: 16px 0 22px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.62;
+  color: #52606d;
+  letter-spacing: -0.012em;
+}
+.journeyCardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.jobTools {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.jobTools span {
+  padding: 5px 11px;
+  background: #e6ebf0;
+  border: 1px solid rgb(13 27 42 / 0.08);
+  color: #1d3557;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.journeyMetric {
+  font: 500 13px/1.3 var(--font-ibm-plex-mono, monospace);
+  color: #52606d;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(201 74 41 / 0.08);
+  border: 1px solid rgb(201 74 41 / 0.22);
+}
+.journeyMetric strong {
+  color: var(--flame);
+  font-size: 15px;
+  font-weight: 700;
+}
+.journeyLine li[data-current="true"] .journeyMeta {
+  color: #a6381c;
+}
+#milestones dialog {
+  margin: auto;
+  background: #fffaf1;
+  color: #24231f;
+  --accent: #ac3919;
+}
+#milestones .detail p {
+  color: #46433e;
+}
+#milestones .dismiss {
+  color: white;
+  background: #24231f;
+}
+.experienceArt {
+  position: relative;
+  margin-top: clamp(24px, 3vw, 40px);
+  max-width: 480px;
+  aspect-ratio: 460 / 300;
+}
+.experienceArtLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.experienceArtLayer[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.expDrawing {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.expSketchWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 74% at 50% 50%,
+    #000 44%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 74% at 50% 50%,
+    #000 44%,
+    transparent 96%
+  );
+}
+.expSketchImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+  animation: expSketchFloat 9s ease-in-out infinite alternate;
+}
+.expSketchLight {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgb(201 74 41 / 0.08),
+    transparent 52%
+  );
+  animation: expSketchFloat 12s ease-in-out infinite alternate-reverse;
+}
+@keyframes expSketchFloat {
+  from {
+    transform: translate3d(-1%, -0.8%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1%, 0.8%, 0) scale(1.025);
+  }
+}
+.expCloudSlow {
+  animation: expCloudDrift 16s ease-in-out infinite alternate;
+}
+.expBeacon {
+  animation: expPulse 2.4s ease-in-out infinite;
+}
+.expWinA {
+  animation: expWindowGlow 4.2s ease-in-out infinite alternate;
+}
+.expWinB {
+  animation: expWindowGlow 4.2s ease-in-out 2.1s infinite alternate;
+}
+.expElevator {
+  animation: expElevatorMove 7.5s ease-in-out infinite alternate;
+}
+@keyframes expElevatorMove {
+  from {
+    transform: translateY(-58px);
+  }
+  to {
+    transform: translateY(38px);
+  }
+}
+.expCursorBlink {
+  animation: expBlink 1.1s steps(2, start) infinite;
+}
+.expSteam1 {
+  animation: expSteamRise 2.8s ease-in-out infinite;
+}
+.expSteam2 {
+  animation: expSteamRise 2.8s ease-in-out 1.4s infinite;
+}
+.expCodeLine1,
+.expCodeLine2,
+.expCodeLine3 {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.expCodeLine1 {
+  animation: expCodePulse 3.6s ease-in-out infinite;
+}
+.expCodeLine2 {
+  animation: expCodePulse 3.6s ease-in-out 0.6s infinite;
+}
+.expCodeLine3 {
+  animation: expCodePulse 3.6s ease-in-out 1.2s infinite;
+}
+@keyframes expCloudDrift {
+  from {
+    transform: translateX(-6px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+@keyframes expPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes expWindowGlow {
+  from {
+    opacity: 0.14;
+  }
+  to {
+    opacity: 0.36;
+  }
+}
+@keyframes expBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes expSteamRise {
+  0% {
+    opacity: 0.15;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-7px);
+  }
+}
+@keyframes expCodePulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .journey {
+    padding: 66px 6vw;
+  }
+  .journeyInner {
+    display: block;
+  }
+  .journeyAside {
+    position: relative;
+    top: auto;
+    margin-bottom: 36px;
+  }
+  .journey h2 {
+    font-size: clamp(38px, 10vw, 68px);
+  }
+  .experienceArt {
+    max-width: 340px;
+    margin-top: 18px;
+  }
+  .journeyLine {
+    margin-left: 7px;
+  }
+  .trailCursor {
+    width: 27px;
+  }
+  .journeyLine li {
+    padding-left: 26px;
+  }
+  .journeyLine li + li {
+    margin-top: 38px;
+  }
+  .journeyLine article {
+    padding-bottom: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journeyLine article,
+  .experienceArtLayer,
+  .expCloudSlow,
+  .expBeacon,
+  .expWinA,
+  .expWinB,
+  .expElevator,
+  .expCursorBlink,
+  .expSteam1,
+  .expSteam2,
+  .expCodeLine1,
+  .expCodeLine2,
+  .expCodeLine3,
+  .expSketchImg,
+  .expSketchLight {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .trailCursor,
+  .trail:before {
+    display: none;
+  }
+}
+
+.ticketGallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4vw;
+  max-width: 1350px;
+  margin: clamp(52px, 5vw, 86px) auto 0;
+  perspective: 1400px;
+}
+.ticketGallery li {
+  --angle: -6deg;
+  --rise: 6%;
+  --start: 60%;
+  transform: translateY(var(--rise)) rotate(var(--angle));
+  container-type: inline-size;
+}
+.ticketGallery li:nth-child(2) {
+  --angle: -2deg;
+  --rise: -3%;
+  --start: 25%;
+}
+.ticketGallery li:nth-child(3) {
+  --angle: 2deg;
+  --rise: -3%;
+  --start: -25%;
+}
+.ticketGallery li:nth-child(4) {
+  --angle: 6deg;
+  --start: -60%;
+}
+.ticket {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 140cqw;
+  overflow: hidden;
+  padding: 7cqw 0 0;
+  text-align: left;
+  border-radius: 4cqw;
+  box-shadow: 0 10px 20px #372a1615, 0 2px 3px #372a161c;
+  transition: transform .4s, box-shadow .4s;
+  cursor: pointer;
+}
+.ticket[data-image="0"] {
+  background: #ffaa74;
+  color: #592044;
+}
+.ticketTop, .ticketStub {
+  width: 100%;
+  padding-inline: 7cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 4cqw/1.3 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.ticketTop svg {
+  width: 10cqw;
+  height: 10cqw;
+  stroke-width: 1.5;
+}
+.ticket .cover {
+  width: 100%;
+  margin: 3cqw 0;
+  background: transparent;
+}
+
+.ticketTitle {
+  padding: 0 7cqw 7cqw;
+  font-size: 9cqw;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  font-weight: 550;
+}
+.ticketStub {
+  position: relative;
+  margin-top: auto;
+  border-top: 1.5px dashed currentColor;
+  min-height: 21cqw;
+  padding-inline: 9cqw;
+}
+.ticketStub::before, .ticketStub::after {
+  content: "";
+  position: absolute;
+  top: -4cqw;
+  width: 8cqw;
+  height: 8cqw;
+  background: var(--surface);
+  border-radius: 50%;
+}
+.ticketStub::before { left: -4cqw }
+.ticketStub::after { right: -4cqw }
+.ticket:focus-visible {
+  outline: 3px solid #24231f;
+  outline-offset: 5px;
+}
+@media (hover: hover) {
+  .ticket:hover {
+    transform: translateY(-6%) rotate(calc(-1 * var(--angle)));
+    box-shadow: 0 22px 32px #372a1626;
+  }
+  .ticket:hover .cover svg {
+    transform: scale(1.08) rotate(16deg);
+  }
+}
+@media (max-width: 950px) {
+  .ticketGallery {
+    max-width: 630px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6vw 4vw;
+    margin-top: 40px;
+  }
+  .ticketGallery li:nth-child(n) {
+    --angle: -3deg;
+    --rise: 0%;
+    --start: 30%;
+  }
+  .ticketGallery li:nth-child(even) {
+    --angle: 3deg;
+    --rise: 4%;
+    --start: -30%;
+  }
+  .ticketTop, .ticketStub { font-size: max(10px, 4cqw) }
+  .ticketStub { min-height: max(48px, 21cqw) }
+  .ticketTitle { font-size: max(16px, 9cqw) }
+  .ticket { height: 100% }
+}
+@media (max-width: 359px) {
+  .ticketGallery { grid-template-columns: 1fr; width: 82%; gap: 36px }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ticketGallery li {
+      animation: spreadTickets linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes spreadTickets {
+      from { transform: translate(var(--start), 14%) rotateX(28deg) scale(.86) }
+      to { transform: translateY(var(--rise)) rotate(var(--angle)) }
+    }
+  }
+}

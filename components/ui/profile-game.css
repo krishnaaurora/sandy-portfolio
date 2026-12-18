@@ -1,0 +1,518 @@
+#about {
+  background:
+    radial-gradient(circle at 84% 20%, rgb(29 53 87 / 0.09), transparent 48%),
+    radial-gradient(circle at 16% 80%, rgb(201 74 41 / 0.07), transparent 48%),
+    linear-gradient(180deg, #e2e9ef 0%, #d9e4e0 55%, #e6ece9 100%);
+  color: #0d1b2a;
+  padding: 54px 0;
+}
+.gameStage {
+  --device: min(32vw, 52svh, 440px);
+  margin: auto;
+  width: min(79vw, 1260px);
+  display: grid;
+  grid-template-columns: 1fr var(--device) 1fr;
+  align-items: center;
+  gap: clamp(14px, 2.4vh, 28px) 4vw;
+}
+.gameStage > * {
+  pointer-events: auto;
+}
+.questIntro,
+.questGuide {
+  max-width: 245px;
+}
+.questIntro {
+  justify-self: end;
+}
+.questIntro span,
+.questGuide span,
+.questLinks {
+  font:
+    500 clamp(11px, 0.9vw, 14px)/1.4 var(--font-ibm-plex-mono),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.questIntro span,
+.questGuide span {
+  color: #9c4025;
+}
+#about .questIntro h2 {
+  font:
+    400 clamp(52px, 5.25vw, 86px)/0.98 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+  margin: 0.23em 0 0.34em;
+}
+.questIntro i {
+  color: #295a48;
+}
+.questIntro p,
+.questGuide p {
+  font-size: clamp(15px, 1.22vw, 20px);
+  letter-spacing: -0.018em;
+  color: #54564f;
+  line-height: 1.5;
+}
+.questGuide {
+  max-width: 200px;
+}
+.questGuide nav {
+  display: grid;
+  margin-top: 12px;
+}
+.questGuide button,
+.questLinks,
+.questLinks a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.questGuide button {
+  min-height: 46px;
+  padding: 0 3px;
+  font-size: 16px;
+  border-bottom: 1px solid #292c2328;
+  text-align: left;
+}
+.questGuide button svg {
+  margin-left: auto;
+  opacity: 0;
+}
+.questGuide button[aria-pressed="true"],
+.questGuide button:hover {
+  color: #a43419;
+}
+.questGuide button[aria-pressed="true"] svg,
+.questGuide button:hover svg {
+  opacity: 1;
+}
+.questGuide button small {
+  font:
+    12px var(--font-ibm-plex-mono),
+    monospace;
+}
+.questLinks {
+  grid-column: 1/-1;
+  justify-content: center;
+  gap: 22px;
+  letter-spacing: 0.02em;
+}
+.questLinks a {
+  gap: 3px;
+  min-height: 38px;
+}
+.questLinks a:hover {
+  color: #aa3419;
+}
+.handheld {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1.485;
+  container-type: inline-size;
+  user-select: none;
+  color: #29344a;
+  border-radius: 6% 6% 22% 6%/4% 4% 14% 4%;
+  background: linear-gradient(135deg, #fbf9ef 0%, #e8e6dd 50%, #d2d0c9);
+  box-shadow:
+    inset 2px 3px 3px #fff,
+    inset -3px -5px 6px #aca99f,
+    0 3px 0 #b9b8ac,
+    0 6px 0 #8d9086,
+    0 8px 1px #ccc9be,
+    0 12px 16px #2a242425,
+    10px 30px 46px -18px #352f2555;
+  outline-offset: 7px;
+}
+.handheld:focus:not(:focus-visible) {
+  outline: none;
+}
+.questTrim {
+  height: 5%;
+  border-bottom: 2px solid #b4b5aa;
+  box-shadow: 0 2px 2px #fff;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(
+    90deg,
+    transparent 7%,
+    #a8a9a3 7.6%,
+    #fff 8.3%,
+    transparent 9% 91%,
+    #a8a9a3 91.7%,
+    #fff 92.4%,
+    transparent 93%
+  );
+}
+.questFrame {
+  position: relative;
+  margin: 4% 5% 0;
+  padding: 8.5% 7.5% 7%;
+  border-radius: 4cqw 4cqw 11cqw 4cqw;
+  background: linear-gradient(145deg, #464b55, #252935);
+  box-shadow:
+    inset 1px 2px #22252c,
+    0 2px 1px white,
+    0 -1px 2px #74736a;
+}
+.questFrame:before {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 2.6%;
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: #fe4a32;
+  box-shadow:
+    0 0 7px red,
+    inset 1px 1px #ffbdb5;
+}
+.questStripe {
+  position: absolute;
+  top: 3%;
+  left: 6%;
+  width: 88%;
+  font:
+    500 2.1cqw/1.5 var(--font-ibm-plex-mono),
+    monospace;
+  color: #ebebe8;
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+.questStripe:before,
+.questStripe:after {
+  content: "";
+  height: 1.45cqw;
+  flex: 1;
+  border-block: 0.52cqw solid #da6354;
+  border-bottom-color: #90a4d4;
+}
+.questLCD {
+  position: relative;
+  aspect-ratio: 160/108;
+  overflow: hidden;
+  background: #d4ea98;
+  box-shadow: 0 0 0 1cqw #181d1b;
+  isolation: isolate;
+  color: #193e33;
+  font:
+    400 3cqw/1.2 "Press Start 2P",
+    monospace;
+}
+.questLCD canvas,
+.questLCD:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.questLCD:after {
+  content: "";
+  pointer-events: none;
+  background: repeating-linear-gradient(#1228130c 0 1px, transparent 1px 3px);
+  box-shadow: inset 2px 3px 9px #172b1e85;
+}
+.questLCD canvas {
+  top: auto;
+  height: 23%;
+}
+.profileText {
+  position: relative;
+  padding: 4cqw;
+  animation: profile-in 0.24s ease-out;
+}
+@keyframes profile-in {
+  from {
+    opacity: 0.4;
+    translate: 4px 0;
+  }
+}
+.profileText h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    400 3.3cqw/1.3 "Press Start 2P",
+    monospace;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.profileText small {
+  font:
+    600 3cqw var(--font-ibm-plex-mono),
+    monospace;
+}
+.profileText p {
+  margin-top: 2.5cqw;
+  font:
+    550 4.15cqw/1.28 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.questBrand {
+  margin: 2.6% 7%;
+  font:
+    900 italic 3cqw/1 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.questBrand i {
+  font-size: 4.5cqw;
+}
+.questBrand sup {
+  font-size: 2.2cqw;
+}
+.questPad,
+.questActions,
+.questMenu,
+.questSpeaker {
+  position: absolute;
+}
+.handheld button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.handheld button:focus-visible {
+  outline: 3px solid #2874df;
+  outline-offset: 3px;
+}
+.questPad {
+  left: 6%;
+  top: 61%;
+  width: 35%;
+  aspect-ratio: 1;
+  background: #0000000a;
+  border-radius: 50%;
+  box-shadow:
+    inset 1px 2px 3px #0002,
+    0 2px #fff8;
+}
+.questPad:before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  background: #252631;
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 33%,
+    100% 33%,
+    100% 67%,
+    67% 67%,
+    67% 100%,
+    33% 100%,
+    33% 67%,
+    0 67%,
+    0 33%,
+    33% 33%
+  );
+}
+.questPad:after {
+  content: "";
+  position: absolute;
+  inset: 39%;
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 3px 6px #080913,
+    0 1px 1px #fff3;
+}
+.questPad button {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg, #41414a, #1d1e25);
+  color: #999aa3;
+  border-radius: 1cqw;
+  box-shadow:
+    0 0.9cqw 0.4cqw #131318,
+    inset 0 0.5cqw #ffffff17;
+}
+.questPad button:nth-child(1) {
+  left: 2%;
+  top: 33%;
+}
+.questPad button:nth-child(2) {
+  right: 2%;
+  top: 33%;
+}
+.questPad button:nth-child(3) {
+  left: 33%;
+  top: 2%;
+}
+.questPad button:nth-child(4) {
+  left: 33%;
+  bottom: 2%;
+}
+.questPad svg {
+  width: 5cqw;
+}
+.questActions {
+  right: 4%;
+  top: 65%;
+  width: 43%;
+  display: flex;
+  justify-content: space-between;
+  transform: rotate(-24deg);
+  padding: 2.5%;
+  border-radius: 20cqw;
+  background: #0001;
+  box-shadow:
+    inset 2px 3px 4px #29251c44,
+    0 2px 1px #fff;
+}
+.questActions button {
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff6841, #bf3019);
+  box-shadow:
+    inset 1px 2px 2px #ffb49a,
+    0 1cqw #962517,
+    0 1.65cqw 1.5cqw #3c130844;
+  color: #fff1d8;
+  font-size: 5.4cqw;
+  font-weight: 700;
+  text-shadow: 0 -1px #701705;
+}
+.questActions button:active,
+.questPad button:active {
+  translate: 0 0.7cqw;
+  box-shadow: inset 0 2px 5px #0005;
+}
+.questMenu {
+  top: 85%;
+  left: 29%;
+  display: flex;
+  gap: 3cqw;
+  transform: rotate(-12deg);
+}
+.questMenu a {
+  text-align: center;
+  width: 15cqw;
+  height: 11cqw;
+  font: bold 2.55cqw/1 monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.questMenu a:before {
+  display: block;
+  content: "";
+  width: 92%;
+  height: 3.5cqw;
+  background: linear-gradient(#8e8f89, #56585b);
+  box-shadow:
+    0 0.6cqw #3e3e40,
+    0 1.2cqw #0002;
+  border-radius: 2cqw;
+  margin: 0 auto 2cqw;
+}
+.questMenu a:active:before {
+  transform: translateY(2px);
+}
+.questSpeaker {
+  right: 5%;
+  bottom: 7%;
+  width: 25%;
+  height: 11%;
+  transform: rotate(-28deg);
+  display: block;
+  background: repeating-linear-gradient(
+    90deg,
+    #6b6c69 0 1.5cqw,
+    #fff9 1.6cqw 2cqw,
+    transparent 2.1cqw 4.2cqw
+  );
+  border-radius: 1cqw;
+}
+@media (max-width: 999px) {
+  .gameStage {
+    --device: min(87vw, 44svh, 410px);
+    width: var(--device);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .questIntro {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .questGuide {
+    max-width: none;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .questGuide > span,
+  .questGuide svg,
+  .questGuide small {
+    display: none;
+  }
+  .questGuide nav {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+  }
+  .questGuide button {
+    min-height: 38px;
+    font-size: 14px;
+    padding-inline: 5px;
+  }
+  .questGuide button[aria-pressed="true"] {
+    border-color: currentColor;
+  }
+  .gameStage {
+    gap: 6px;
+  }
+
+  .questLinks {
+    gap: 15px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gameStage {
+    max-width: 94vw;
+  }
+  #about {
+    display: grid;
+    place-items: center;
+  }
+}
+@media (max-width: 999px) and (orientation: landscape) {
+  .gameStage {
+    --device: min(44vw, 285px);
+  }
+}
+
+.questLinks .workLink {
+  color: #a43419;
+  font-weight: 600;
+}
+.questMenu a:hover {
+  color: #a43419;
+}
+@media (max-width: 999px) {
+  .questLinks {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: clamp(10px, 2.65vw, 12px);
+  }
+  .questLinks svg {
+    display: none;
+  }
+}
+.questActions svg {
+  margin: auto;
+  width: 55%;
+  height: auto;
+  transform: rotate(24deg);
+}

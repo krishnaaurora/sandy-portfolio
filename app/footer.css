@@ -1,0 +1,303 @@
+#contact {
+  --accent: #c94a29;
+  overflow: clip;
+  color: #0d1b2a;
+  background-color: #e4ebe8;
+  background-image:
+    radial-gradient(circle at 75% 25%, rgb(201 74 41 / 0.1), transparent 48%),
+    linear-gradient(rgb(13 27 42 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(13 27 42 / 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #e8edf2 0%, #dfe7e4 100%);
+  background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+  border-top: 1px solid #37393224;
+  padding-top: clamp(68px, 7vw, 115px);
+  animation: contactGridDrift 28s linear infinite;
+}
+@keyframes contactGridDrift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 32px 32px, 32px 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact {
+    animation: none;
+  }
+}
+.labIntro,
+.labControls,
+.contactMeta {
+  width: min(84%, 1200px);
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 20px 0 6px;
+  font: 500 clamp(12px, 1vw, 14.5px)/1.5 var(--font-ibm-plex-mono, monospace);
+  color: #52606d;
+}
+.contactMeta a,
+.contactMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.contactMeta a {
+  color: #0d1b2a;
+}
+.contactMeta a:hover {
+  color: var(--accent);
+}
+.contactLinks,
+#contact .end {
+  width: min(84%, 1200px);
+  margin: auto;
+}
+.labIntro,
+.labModes {
+  font:
+    400 clamp(19px, 1.7vw, 27px)/1.46 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.labIntro h2 {
+  font:
+    italic 400 clamp(48px, 5.4vw, 86px)/1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.labIntro i {
+  color: #c94a29;
+}
+.labIntro p {
+  max-width: min(38vw, 590px);
+  margin: 22px 0 18px;
+  color: #52606d;
+}
+.labMail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid;
+  color: #a6381c;
+}
+.labScene {
+  position: relative;
+  padding-bottom: 64px;
+  border-bottom: 1px solid #37393242;
+  margin-top: 38px;
+}
+.labControls {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.labModes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.labModes button {
+  pointer-events: auto;
+  background: #fbe4ae;
+  border: 1px solid #aca087;
+  border-radius: 7px;
+  padding: 9px;
+  box-shadow: 0 3px #d8ceba;
+  transition: transform 0.2s;
+}
+.labModes button:first-child {
+  margin-left: 7px;
+}
+.labModes button:nth-child(2) {
+  background: #dbdafd;
+}
+.labModes button[aria-pressed="true"] {
+  outline: 2px solid #3a3830;
+  outline-offset: 2px;
+  transform: rotate(-6deg);
+}
+.labModes button:hover {
+  transform: translateY(-4px);
+}
+.labControls p {
+  margin-top: 17px;
+  font-size: clamp(14px, 1.2vw, 19px);
+  color: #56564f;
+  letter-spacing: -0.015em;
+}
+.contactMeta {
+  width: min(84%, 1200px);
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 20px 0 6px;
+  font: 500 clamp(12px, 1vw, 14.5px)/1.5 var(--font-ibm-plex-mono, monospace);
+  color: #52606d;
+}
+.contactMeta a,
+.contactMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.contactMeta a {
+  color: #0d1b2a;
+}
+.contactMeta a:hover {
+  color: var(--accent);
+}
+.contactLinks,
+#contact .end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 clamp(12px, 1.05vw, 16px)/1.5 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0;
+  padding: 22px 0;
+}
+.contactLinks {
+  border-bottom: 1px solid #37393236;
+}
+#contact .email button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+}
+#contact .email button:hover {
+  color: var(--accent);
+}
+#contact .email svg {
+  width: 18px;
+}
+#contact .social {
+  gap: clamp(18px, 3vw, 48px);
+}
+#contact dialog {
+  margin: auto;
+  background: #fff;
+  color: #24241e;
+  text-align: center;
+  width: min(92%, 360px);
+  padding: 46px 10px 28px;
+}
+#contact dialog img {
+  margin: auto;
+}
+#contact .dismiss {
+  color: white;
+  background: #23241e;
+  top: 9px;
+  right: 9px;
+}
+@media (max-width: 900px) {
+  .contactLinks {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .labControls p {
+    max-width: 45vw;
+  }
+}
+@media (max-width: 700px) {
+  .labIntro,
+  .labControls,
+  .contactLinks,
+  #contact .end {
+    width: 89%;
+  }
+  .labIntro p,
+  .labControls p {
+    max-width: 100%;
+  }
+  .labScene {
+    padding-bottom: 0;
+    margin-top: 26px;
+  }
+  .labModes {
+    gap: 8px;
+  }
+  .labModes button {
+    padding: 8px;
+  }
+  .labControls p {
+    margin-top: 14px;
+  }
+  #contact .email button {
+    width: 33px;
+  }
+  .contactLinks,
+  #contact .end {
+    font-size: clamp(10px, 3vw, 13px);
+    padding: 14px 0;
+    letter-spacing: -0.03em;
+  }
+}
+.labTyping {
+  animation: type-code 0.34s ease-in-out infinite alternate;
+}
+.labCoderHead {
+  transform-origin: 49px 42px;
+  animation: check-code 3s ease-in-out infinite alternate;
+}
+@keyframes type-code {
+  to {
+    transform: translate(2px, -4px);
+  }
+}
+@keyframes check-code {
+  to {
+    transform: rotate(8deg);
+  }
+}
+.labCoder {
+  position: absolute;
+  bottom: -2px;
+  width: min(32%, 405px);
+  right: max(10%, calc(50% - 580px));
+}
+
+@media (max-width: 1000px) {
+  .labIntro p {
+    max-width: 51%;
+  }
+  .labControls p {
+    max-width: 40vw;
+  }
+}
+@media (max-width: 700px) {
+  .labIntro p,
+  .labControls p {
+    max-width: 100%;
+  }
+  .labCoder {
+    position: relative;
+    display: block;
+    width: min(62%, 270px);
+    margin: 36px auto 0;
+    right: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .labCoder {
+      animation: coder-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes coder-arrive {
+      from {
+        translate: 0 26px;
+        opacity: 0.35;
+      }
+      to {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+  }
+}
