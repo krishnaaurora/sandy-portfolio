@@ -646,11 +646,6 @@ function Experience() {
                         <span key={tool}>{tool}</span>
                       ))}
                     </div>
-                    {i === 0 && (
-                      <div className="journeyMetric">
-                        <strong>+25%</strong> retrieval accuracy
-                      </div>
-                    )}
                   </div>
                 </article>
               </li>
